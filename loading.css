@@ -1,0 +1,806 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow: hidden;
+
+    background: #07111f;
+}
+
+
+/* =========================================
+   MAIN LOADER
+========================================= */
+
+.loader {
+
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #12395c 0%,
+            #0b1f35 40%,
+            #07111f 100%
+        );
+
+    color: white;
+
+    opacity: 1;
+
+    transition: opacity 0.8s ease;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.loader::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(79, 172, 254, 0.15),
+            transparent 65%
+        );
+
+    animation: backgroundPulse 4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ANIMATED CIRCLES
+========================================= */
+
+.circle {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    pointer-events: none;
+}
+
+
+.circle-one {
+
+    width: 450px;
+    height: 450px;
+
+    animation: rotateCircle 15s linear infinite;
+
+}
+
+
+.circle-two {
+
+    width: 700px;
+    height: 700px;
+
+    animation: rotateCircleReverse 22s linear infinite;
+
+}
+
+
+.circle-three {
+
+    width: 950px;
+    height: 950px;
+
+    animation: rotateCircle 30s linear infinite;
+
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.loader-content {
+
+    position: relative;
+
+    z-index: 10;
+
+    text-align: center;
+
+    animation: contentAppear 1.2s ease;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+
+    width: 100px;
+    height: 100px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 52px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid rgba(79, 172, 254, 0.35);
+
+    box-shadow:
+
+        0 0 20px rgba(79, 172, 254, 0.20),
+
+        0 0 50px rgba(79, 172, 254, 0.10),
+
+        inset 0 0 20px rgba(79, 172, 254, 0.05);
+
+    backdrop-filter: blur(10px);
+
+    animation:
+        logoFloat 2.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   WEBSITE NAME
+========================================= */
+
+h1 {
+
+    font-size: 52px;
+
+    font-weight: 800;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 12px;
+
+    color: white;
+
+    animation:
+        titleGlow 2s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.subtitle {
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    margin-bottom: 50px;
+}
+
+
+/* =========================================
+   LOADING BOX
+========================================= */
+
+.loading-box {
+
+    width: 450px;
+
+    max-width: 80vw;
+
+    margin: auto;
+}
+
+
+/* =========================================
+   LOADING BAR BACKGROUND
+========================================= */
+
+.loading-bar {
+
+    width: 100%;
+
+    height: 8px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   LOADING PROGRESS
+========================================= */
+
+.loading-progress {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4facfe,
+            #00f2fe
+        );
+
+    box-shadow:
+        0 0 15px rgba(79, 172, 254, 0.8);
+
+    transition:
+        width 0.15s linear;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* Shining effect on loading bar */
+
+.loading-progress::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100px;
+
+    width: 100px;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.8),
+            transparent
+        );
+
+    animation:
+        progressShine 1.2s linear infinite;
+}
+
+
+/* =========================================
+   LOADING INFORMATION
+========================================= */
+
+.loading-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 13px;
+
+    font-size: 13px;
+
+    color:
+        rgba(255, 255, 255, 0.60);
+}
+
+
+/* =========================================
+   FLOATING ELEMENTS
+========================================= */
+
+.floating-item {
+
+    position: absolute;
+
+    font-size: 34px;
+
+    opacity: 0.15;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   FLOATING ITEM POSITIONS
+========================================= */
+
+.item1 {
+
+    left: 8%;
+    top: 18%;
+
+    animation:
+        moveOne 7s ease-in-out infinite;
+}
+
+
+.item2 {
+
+    left: 20%;
+    bottom: 18%;
+
+    animation:
+        moveTwo 8s ease-in-out infinite;
+}
+
+
+.item3 {
+
+    right: 10%;
+    top: 17%;
+
+    animation:
+        moveThree 9s ease-in-out infinite;
+}
+
+
+.item4 {
+
+    right: 22%;
+    bottom: 17%;
+
+    animation:
+        moveFour 7s ease-in-out infinite;
+}
+
+
+.item5 {
+
+    left: 5%;
+    bottom: 43%;
+
+    animation:
+        moveFive 10s ease-in-out infinite;
+}
+
+
+.item6 {
+
+    right: 6%;
+    bottom: 42%;
+
+    animation:
+        moveSix 8s ease-in-out infinite;
+}
+
+
+.item7 {
+
+    left: 34%;
+    top: 12%;
+
+    animation:
+        moveSeven 8s ease-in-out infinite;
+}
+
+
+.item8 {
+
+    right: 34%;
+    bottom: 10%;
+
+    animation:
+        moveEight 9s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+
+/* Content entrance */
+
+@keyframes contentAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* Logo floating */
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px)
+            rotate(3deg);
+    }
+}
+
+
+/* Title glow */
+
+@keyframes titleGlow {
+
+    from {
+
+        text-shadow:
+            0 0 5px
+            rgba(79, 172, 254, 0.15);
+    }
+
+    to {
+
+        text-shadow:
+            0 0 15px
+            rgba(79, 172, 254, 0.5),
+
+            0 0 35px
+            rgba(79, 172, 254, 0.2);
+    }
+}
+
+
+/* Background */
+
+@keyframes backgroundPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(0.9);
+
+        opacity: 0.6;
+    }
+
+    50% {
+
+        transform:
+            scale(1.1);
+
+        opacity: 1;
+    }
+}
+
+
+/* Circle rotations */
+
+@keyframes rotateCircle {
+
+    from {
+
+        transform:
+            rotate(0deg);
+    }
+
+    to {
+
+        transform:
+            rotate(360deg);
+    }
+}
+
+
+@keyframes rotateCircleReverse {
+
+    from {
+
+        transform:
+            rotate(360deg);
+    }
+
+    to {
+
+        transform:
+            rotate(0deg);
+    }
+}
+
+
+/* Progress shine */
+
+@keyframes progressShine {
+
+    from {
+
+        left: -100px;
+    }
+
+    to {
+
+        left: 100%;
+    }
+}
+
+
+/* =========================================
+   FLOATING ANIMATIONS
+========================================= */
+
+@keyframes moveOne {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translate(80px, -50px)
+            rotate(180deg);
+    }
+}
+
+
+@keyframes moveTwo {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(-70px, -60px)
+            rotate(20deg);
+    }
+}
+
+
+@keyframes moveThree {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translate(-60px, 80px)
+            rotate(180deg);
+    }
+}
+
+
+@keyframes moveFour {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(70px, -50px)
+            rotate(-20deg);
+    }
+}
+
+
+@keyframes moveFive {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(50px, 70px)
+            rotate(180deg);
+    }
+}
+
+
+@keyframes moveSix {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(-70px, -40px)
+            rotate(-180deg);
+    }
+}
+
+
+@keyframes moveSeven {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(50px, 40px)
+            rotate(180deg);
+    }
+}
+
+
+@keyframes moveEight {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0, 0);
+    }
+
+    50% {
+
+        transform:
+            translate(-60px, -50px)
+            rotate(-180deg);
+    }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .logo {
+
+        width: 80px;
+        height: 80px;
+
+        font-size: 40px;
+
+        border-radius: 22px;
+    }
+
+
+    h1 {
+
+        font-size: 34px;
+
+        letter-spacing: 4px;
+    }
+
+
+    .subtitle {
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 40px;
+    }
+
+
+    .loading-box {
+
+        width: 80vw;
+    }
+
+
+    .floating-item {
+
+        font-size: 24px;
+    }
+
+
+    .circle-one {
+
+        width: 300px;
+        height: 300px;
+    }
+
+
+    .circle-two {
+
+        width: 500px;
+        height: 500px;
+    }
+
+
+    .circle-three {
+
+        width: 700px;
+        height: 700px;
+    }
+}

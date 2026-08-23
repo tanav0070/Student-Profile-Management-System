@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus AI | CampusOne AI</title>
+
+<link rel="stylesheet" href="css/ai.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>CampusOne <span>AI</span></h2>
+
+</div>
+
+<ul>
+
+<li onclick="location.href='dashboard.html'">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</li>
+
+<li onclick="location.href='profile.html'">
+<i class="fa-solid fa-user"></i>
+Profile
+</li>
+
+<li onclick="location.href='attendance.html'">
+<i class="fa-solid fa-calendar-check"></i>
+Attendance
+</li>
+
+<li onclick="location.href='fees.html'">
+<i class="fa-solid fa-wallet"></i>
+Fees
+</li>
+
+<li onclick="location.href='performance.html'">
+<i class="fa-solid fa-chart-line"></i>
+Performance
+</li>
+
+<li onclick="location.href='certificates.html'">
+<i class="fa-solid fa-award"></i>
+Certificates
+</li>
+
+<li onclick="location.href='documents.html'">
+<i class="fa-solid fa-folder"></i>
+Documents
+</li>
+
+<li class="active">
+<i class="fa-solid fa-robot"></i>
+Campus AI
+</li>
+
+<li onclick="location.href='settings.html'">
+<i class="fa-solid fa-gear"></i>
+Settings
+</li>
+
+</ul>
+
+</aside>
+
+<!-- Main -->
+
+<main>
+
+<header class="topbar">
+
+<h1>Campus AI Assistant</h1>
+
+<div class="profile">
+
+<img src="https://i.pravatar.cc/150?img=12">
+
+<div>
+
+<h3>Tanav</h3>
+
+<p>CSE AI & ML</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- AI Summary -->
+
+<section class="summary">
+
+<div class="card">
+
+<i class="fa-solid fa-comments"></i>
+
+<h2>145</h2>
+
+<p>AI Chats</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-book"></i>
+
+<h2>24</h2>
+
+<p>Study Plans</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-code"></i>
+
+<h2>310</h2>
+
+<p>DSA Problems</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h2>92%</h2>
+
+<p>Goal Completion</p>
+
+</div>
+
+</section>
+
+<!-- AI Chat -->
+
+<section class="chat-box">
+
+<h2>AI Chat Assistant</h2>
+
+<div class="messages">
+
+<div class="bot">
+
+🤖 Hello Tanav! How can I help you today?
+
+</div>
+
+<div class="user">
+
+How can I improve my DSA?
+
+</div>
+
+<div class="bot">
+
+Practice 2–3 LeetCode problems daily and revise patterns every week.
+
+</div>
+
+</div>
+
+<div class="input-box">
+
+<input type="text" placeholder="Ask Campus AI anything...">
+
+<button>
+
+<i class="fa-solid fa-paper-plane"></i>
+
+</button>
+
+</div>
+
+</section>
+
+<!-- Part 2 Starts Here -->
+ <!-- ===========================
+STUDY PLANNER
+=========================== -->
+
+<section class="study-planner">
+
+<h2>Today's Study Plan</h2>
+
+<div class="planner-grid">
+
+<div class="planner-card">
+
+<i class="fa-solid fa-book"></i>
+
+<h3>Operating Systems</h3>
+
+<p>Memory Management & Deadlocks</p>
+
+<span>2 Hours</span>
+
+</div>
+
+<div class="planner-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>DSA Practice</h3>
+
+<p>Arrays & Binary Search</p>
+
+<span>3 Problems</span>
+
+</div>
+
+<div class="planner-card">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h3>CampusOne AI</h3>
+
+<p>Complete AI Module</p>
+
+<span>2 Hours</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+DSA ROADMAP
+=========================== -->
+
+<section class="roadmap">
+
+<h2>DSA Progress</h2>
+
+<div class="roadmap-grid">
+
+<div class="roadmap-card completed">
+
+<h3>Arrays</h3>
+
+<p>Completed</p>
+
+</div>
+
+<div class="roadmap-card completed">
+
+<h3>Strings</h3>
+
+<p>Completed</p>
+
+</div>
+
+<div class="roadmap-card current">
+
+<h3>Binary Search</h3>
+
+<p>In Progress</p>
+
+</div>
+
+<div class="roadmap-card">
+
+<h3>Trees</h3>
+
+<p>Pending</p>
+
+</div>
+
+<div class="roadmap-card">
+
+<h3>Graphs</h3>
+
+<p>Pending</p>
+
+</div>
+
+<div class="roadmap-card">
+
+<h3>Dynamic Programming</h3>
+
+<p>Pending</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+AI RESUME REVIEW
+=========================== -->
+
+<section class="resume-review">
+
+<h2>Resume Review</h2>
+
+<div class="resume-card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<div>
+
+<h3>Resume Score</h3>
+
+<h1>89%</h1>
+
+<p>
+
+Campus AI suggests adding more projects,
+technical skills, and internship experience to
+increase your resume score.
+
+</p>
+
+</div>
+
+<button>
+
+Analyze Again
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ===========================
+PLACEMENT ASSISTANT
+=========================== -->
+
+<section class="placement-assistant">
+
+<h2>Placement Assistant</h2>
+
+<div class="assistant-grid">
+
+<div class="assistant-card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3>Google</h3>
+
+<p>DSA + System Design</p>
+
+</div>
+
+<div class="assistant-card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3>Microsoft</h3>
+
+<p>OOP + DSA + DBMS</p>
+
+</div>
+
+<div class="assistant-card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3>Amazon</h3>
+
+<p>Leadership + Coding</p>
+
+</div>
+
+<div class="assistant-card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3>Adobe</h3>
+
+<p>Problem Solving + Projects</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+DAILY GOALS
+=========================== -->
+
+<section class="daily-goals">
+
+<h2>Today's Goals</h2>
+
+<ul>
+
+<li>✅ Solve 3 LeetCode Problems</li>
+
+<li>📘 Revise Operating Systems</li>
+
+<li>💻 Complete CampusOne AI Module</li>
+
+<li>📝 Update Resume</li>
+
+<li>🎯 Study for 5 Hours</li>
+
+</ul>
+
+</section>
+
+<!-- Part 3 Starts Here -->
+ <!-- ===========================
+WEEKLY PROGRESS
+=========================== -->
+
+<section class="weekly-progress">
+
+<h2>Weekly Progress</h2>
+
+<div class="progress-grid">
+
+<div class="progress-card">
+
+<h3>DSA Practice</h3>
+
+<div class="progress">
+
+<div class="fill dsa"></div>
+
+</div>
+
+<p>18 / 20 Problems Completed</p>
+
+</div>
+
+<div class="progress-card">
+
+<h3>Study Hours</h3>
+
+<div class="progress">
+
+<div class="fill study"></div>
+
+</div>
+
+<p>24 / 30 Hours Completed</p>
+
+</div>
+
+<div class="progress-card">
+
+<h3>Projects</h3>
+
+<div class="progress">
+
+<div class="fill project"></div>
+
+</div>
+
+<p>3 / 4 Projects Finished</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+AI RECOMMENDATIONS
+=========================== -->
+
+<section class="recommendations">
+
+<h2>AI Recommendations</h2>
+
+<div class="recommendation-grid">
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<h3>DSA</h3>
+
+<p>Practice Graphs and Dynamic Programming this week.</p>
+
+</div>
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-book-open"></i>
+
+<h3>Academics</h3>
+
+<p>Revise Operating Systems before the internal assessment.</p>
+
+</div>
+
+<div class="recommendation-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Project</h3>
+
+<p>Add Firebase Authentication to CampusOne AI.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+PLACEMENT TRACKER
+=========================== -->
+
+<section class="placements">
+
+<h2>Placement Preparation</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Company</th>
+
+<th>Status</th>
+
+<th>Progress</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Google</td>
+
+<td>Preparing</td>
+
+<td>75%</td>
+
+</tr>
+
+<tr>
+
+<td>Microsoft</td>
+
+<td>In Progress</td>
+
+<td>60%</td>
+
+</tr>
+
+<tr>
+
+<td>Amazon</td>
+
+<td>Started</td>
+
+<td>45%</td>
+
+</tr>
+
+<tr>
+
+<td>Adobe</td>
+
+<td>Preparing</td>
+
+<td>55%</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- ===========================
+FOOTER
+=========================== -->
+
+<footer>
+
+<p>
+
+© 2026 CampusOne AI • AI Assistant
+
+</p>
+
+</footer>
+
+</main>
+
+</div>
+
+<script src="js/ai.js"></script>
+
+</body>
+
+</html>

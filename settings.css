@@ -1,0 +1,693 @@
+/* ==========================================
+   CampusOne AI
+   Settings Page
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --primary:#4F46E5;
+    --secondary:#06B6D4;
+    --success:#22C55E;
+    --danger:#EF4444;
+
+    --bg:#F4F7FB;
+    --card:#FFFFFF;
+
+    --text:#1F2937;
+    --text-light:#6B7280;
+
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+
+}
+
+.container{
+
+    display:flex;
+    min-height:100vh;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+
+    width:280px;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+
+    background:linear-gradient(180deg,#4F46E5,#312E81);
+
+    color:white;
+
+    padding:30px 20px;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:45px;
+
+}
+
+.logo i{
+
+    font-size:38px;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.logo span{
+
+    color:#38BDF8;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar li:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.sidebar li.active{
+
+    background:white;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+}
+
+/* Main */
+
+main{
+
+    flex:1;
+    margin-left:280px;
+    padding:40px;
+
+}
+
+/* Topbar */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+
+}
+
+.topbar h1{
+
+    font-size:40px;
+
+}
+
+.profile{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.profile img{
+
+    width:60px;
+    height:60px;
+    border-radius:50%;
+
+}
+
+/* Settings Cards */
+
+.settings-card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.settings-card h2{
+
+    margin-bottom:25px;
+
+}
+
+.setting{
+
+    display:flex;
+    flex-direction:column;
+
+    margin-bottom:20px;
+
+}
+
+.setting label{
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+}
+
+.setting input,
+.setting select{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+.setting input:focus,
+.setting select:focus{
+
+    border-color:var(--primary);
+
+}
+/* ==========================================
+TOGGLE SWITCHES
+========================================== */
+
+.toggle{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.toggle:last-child{
+
+    border-bottom:none;
+
+}
+
+.toggle span{
+
+    font-weight:500;
+
+}
+
+.toggle input[type="checkbox"]{
+
+    width:55px;
+
+    height:28px;
+
+    accent-color:var(--primary);
+
+    cursor:pointer;
+
+}
+
+/* ==========================================
+BUTTONS
+========================================== */
+
+.actions{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.save-btn,
+.logout-btn,
+.delete-btn{
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.save-btn{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+.save-btn:hover{
+
+    background:#4338CA;
+
+    transform:translateY(-3px);
+
+}
+
+.logout-btn{
+
+    background:#F59E0B;
+
+    color:white;
+
+}
+
+.logout-btn:hover{
+
+    background:#D97706;
+
+    transform:translateY(-3px);
+
+}
+
+.delete-btn{
+
+    background:#EF4444;
+
+    color:white;
+
+}
+
+.delete-btn:hover{
+
+    background:#DC2626;
+
+    transform:translateY(-3px);
+
+}
+
+.save-btn i,
+.logout-btn i,
+.delete-btn i{
+
+    margin-right:8px;
+
+}
+
+/* ==========================================
+FOOTER
+========================================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    color:var(--text-light);
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ==========================================
+HOVER EFFECTS
+========================================== */
+
+.settings-card{
+
+    transition:.35s;
+
+}
+
+.settings-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+.setting input:hover,
+.setting select:hover{
+
+    border-color:var(--primary);
+
+}
+
+.setting input,
+.setting select{
+
+    transition:.3s;
+
+}
+/* ==========================================
+ANIMATIONS
+========================================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.topbar{
+
+    animation:fadeUp .4s ease;
+
+}
+
+.settings-card:nth-child(2){
+
+    animation:fadeUp .5s ease;
+
+}
+
+.settings-card:nth-child(3){
+
+    animation:fadeUp .6s ease;
+
+}
+
+.settings-card:nth-child(4){
+
+    animation:fadeUp .7s ease;
+
+}
+
+.settings-card:nth-child(5){
+
+    animation:fadeUp .8s ease;
+
+}
+
+.settings-card:nth-child(6){
+
+    animation:fadeUp .9s ease;
+
+}
+
+footer{
+
+    animation:fadeUp 1s ease;
+
+}
+
+/* ==========================================
+CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4338CA;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+
+width:90px;
+
+padding:20px 10px;
+
+}
+
+.logo h2{
+
+display:none;
+
+}
+
+.sidebar li{
+
+justify-content:center;
+
+font-size:0;
+
+}
+
+.sidebar li i{
+
+font-size:20px;
+
+margin:0;
+
+}
+
+main{
+
+margin-left:90px;
+
+padding:25px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+main{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.actions{
+
+flex-direction:column;
+
+}
+
+.save-btn,
+.logout-btn,
+.delete-btn{
+
+width:100%;
+
+}
+
+.toggle{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:12px;
+
+}
+
+.setting input,
+.setting select{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.topbar h1{
+
+font-size:28px;
+
+}
+
+.profile{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.settings-card{
+
+padding:25px;
+
+}
+
+}
+
+/* ==========================================
+DARK MODE
+========================================== */
+
+body.dark{
+
+--bg:#0F172A;
+
+--card:#1E293B;
+
+--text:#F8FAFC;
+
+--text-light:#CBD5E1;
+
+background:#0F172A;
+
+color:white;
+
+}
+
+body.dark .settings-card,
+body.dark footer,
+body.dark .profile{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+body.dark input,
+body.dark select{
+
+background:#273449;
+
+border-color:#475569;
+
+color:white;
+
+}
+
+body.dark .toggle{
+
+border-color:#334155;
+
+}
+
+body.dark p,
+body.dark label,
+body.dark span{
+
+color:#CBD5E1;
+
+}

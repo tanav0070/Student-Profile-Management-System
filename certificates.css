@@ -1,0 +1,1609 @@
+/* ==========================================
+   CampusOne AI
+   Certificates Page
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --primary:#4F46E5;
+    --secondary:#06B6D4;
+
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+
+    --bg:#F4F7FB;
+    --card:#FFFFFF;
+
+    --text:#1F2937;
+    --text-light:#6B7280;
+
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+}
+
+.container{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+/* ======================================
+SIDEBAR
+====================================== */
+
+.sidebar{
+
+    width:280px;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    bottom:0;
+
+    background:linear-gradient(180deg,#4F46E5,#312E81);
+
+    color:white;
+
+    padding:30px 20px;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:45px;
+
+}
+
+.logo i{
+
+    font-size:38px;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.logo span{
+
+    color:#38BDF8;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar li:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.sidebar li.active{
+
+    background:white;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+}
+
+/* ======================================
+MAIN
+====================================== */
+
+main{
+
+    flex:1;
+
+    margin-left:280px;
+
+    padding:40px;
+
+}
+
+/* ======================================
+TOPBAR
+====================================== */
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.topbar h1{
+
+    font-size:40px;
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.profile img{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+}
+
+.profile p{
+
+    color:var(--text-light);
+
+}
+
+/* ======================================
+SUMMARY CARDS
+====================================== */
+
+.summary{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card i{
+
+    font-size:42px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.card h2{
+
+    font-size:36px;
+
+    color:var(--primary);
+
+    margin-bottom:10px;
+
+}
+
+.card p{
+
+    color:var(--text-light);
+
+}
+
+/* ======================================
+SEARCH BAR
+====================================== */
+
+.search-box{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:35px;
+
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:16px 20px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:white;
+
+    box-shadow:var(--shadow);
+
+    font-size:16px;
+
+    outline:none;
+
+}
+
+.search-box button{
+
+    border:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:16px 28px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.search-box button:hover{
+
+    background:#4338CA;
+
+}
+
+/* ======================================
+CERTIFICATE GALLERY
+====================================== */
+
+.gallery{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.gallery h2{
+
+    margin-bottom:30px;
+
+}
+
+.certificate-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.certificate-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.certificate-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#EEF2FF;
+
+}
+
+.certificate-card i{
+
+    font-size:60px;
+
+    color:#F59E0B;
+
+    margin-bottom:20px;
+
+}
+
+.certificate-card h3{
+
+    margin-bottom:12px;
+
+}
+
+.certificate-card p{
+
+    color:var(--text-light);
+
+    margin-bottom:15px;
+
+}
+
+.verified{
+
+    display:inline-block;
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    padding:8px 16px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    justify-content:center;
+
+}
+
+.buttons button{
+
+    border:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.buttons button:hover{
+
+    background:#4338CA;
+
+}
+/* ==========================================
+ACHIEVEMENTS
+========================================== */
+
+.achievements{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.achievements h2{
+
+    margin-bottom:30px;
+
+}
+
+.achievement-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.achievement-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.achievement-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#EEF2FF;
+
+}
+
+.achievement-card i{
+
+    font-size:50px;
+
+    color:#F59E0B;
+
+    margin-bottom:18px;
+
+}
+
+.achievement-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.achievement-card p{
+
+    color:var(--text-light);
+
+    margin-bottom:12px;
+
+}
+
+.achievement-card span{
+
+    display:inline-block;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+FEATURED CERTIFICATE
+========================================== */
+
+.featured{
+
+    margin-bottom:35px;
+
+}
+
+.featured h2{
+
+    margin-bottom:25px;
+
+}
+
+.featured-card{
+
+    background:linear-gradient(135deg,#4F46E5,#06B6D4);
+
+    color:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    gap:40px;
+
+    align-items:center;
+
+    box-shadow:var(--shadow);
+
+}
+
+.featured-card .left{
+
+    width:180px;
+
+    height:180px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.featured-card .left i{
+
+    font-size:90px;
+
+}
+
+.featured-card .right{
+
+    flex:1;
+
+}
+
+.featured-card h2{
+
+    margin-bottom:15px;
+
+}
+
+.featured-card p{
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+.featured-card ul{
+
+    margin-left:20px;
+
+    margin-bottom:25px;
+
+}
+
+.featured-card li{
+
+    margin-bottom:10px;
+
+}
+
+.featured-card button{
+
+    border:none;
+
+    background:white;
+
+    color:var(--primary);
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.featured-card button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ==========================================
+TIMELINE
+========================================== */
+
+.timeline{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.timeline h2{
+
+    margin-bottom:30px;
+
+}
+
+.timeline-container{
+
+    position:relative;
+
+    padding-left:40px;
+
+}
+
+.timeline-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:8px;
+
+    top:0;
+
+    width:4px;
+
+    height:100%;
+
+    background:var(--primary);
+
+}
+
+.timeline-item{
+
+    position:relative;
+
+    background:#F8FAFC;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    margin-bottom:25px;
+
+    transition:.35s;
+
+}
+
+.timeline-item:hover{
+
+    background:#EEF2FF;
+
+    transform:translateX(10px);
+
+}
+
+.timeline-item:last-child{
+
+    margin-bottom:0;
+
+}
+
+.timeline-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-38px;
+
+    top:24px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+}
+
+.timeline-item h3{
+
+    margin-bottom:8px;
+
+}
+
+.timeline-item p{
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+CATEGORIES
+========================================== */
+
+.categories{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.categories h2{
+
+    margin-bottom:30px;
+
+}
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.category-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.category-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.category-card i{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.category-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.category-card p{
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+STATISTICS
+========================================== */
+
+.statistics{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.statistics h2{
+
+    margin-bottom:30px;
+
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.stat-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.stat-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.stat-card h1{
+
+    font-size:42px;
+
+    color:var(--primary);
+
+    margin-bottom:10px;
+
+}
+
+.stat-card p{
+
+    color:var(--text-light);
+
+}
+/* ==========================================
+RECENT DOWNLOADS
+========================================== */
+
+.downloads{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.downloads h2{
+
+    margin-bottom:30px;
+
+}
+
+.download-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.download-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#F8FAFC;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    transition:.35s;
+
+}
+
+.download-item:hover{
+
+    background:#EEF2FF;
+
+    transform:translateX(10px);
+
+}
+
+.download-item i{
+
+    font-size:40px;
+
+    color:#EF4444;
+
+    margin-right:20px;
+
+}
+
+.download-item>div{
+
+    flex:1;
+
+}
+
+.download-item h3{
+
+    margin-bottom:8px;
+
+}
+
+.download-item p{
+
+    color:var(--text-light);
+
+}
+
+.download-item button{
+
+    border:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.download-item button:hover{
+
+    background:#4338CA;
+
+}
+
+/* ==========================================
+VERIFICATION PANEL
+========================================== */
+
+.verification{
+
+    margin-bottom:35px;
+
+}
+
+.verification h2{
+
+    margin-bottom:25px;
+
+}
+
+.verification-card{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:25px;
+
+    background:linear-gradient(135deg,#22C55E,#16A34A);
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.verification-card i{
+
+    font-size:60px;
+
+}
+
+.verification-card div{
+
+    flex:1;
+
+}
+
+.verification-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.verification-card p{
+
+    line-height:1.8;
+
+}
+
+.verification-card button{
+
+    border:none;
+
+    background:white;
+
+    color:#15803D;
+
+    padding:14px 26px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.verification-card button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ==========================================
+CERTIFICATE TIPS
+========================================== */
+
+.tips{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.tips h2{
+
+    margin-bottom:25px;
+
+}
+
+.tips ul{
+
+    list-style:none;
+
+}
+
+.tips li{
+
+    background:#F8FAFC;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+    transition:.3s;
+
+}
+
+.tips li:last-child{
+
+    margin-bottom:0;
+
+}
+
+.tips li:hover{
+
+    background:#EEF2FF;
+
+    transform:translateX(8px);
+
+}
+
+/* ==========================================
+FOOTER
+========================================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    color:var(--text-light);
+
+    box-shadow:var(--shadow);
+
+}
+/* ==========================================
+HOVER EFFECTS
+========================================== */
+
+.card,
+.gallery,
+.achievements,
+.featured-card,
+.timeline,
+.categories,
+.statistics,
+.downloads,
+.verification-card,
+.tips{
+
+    transition:all .35s ease;
+
+}
+
+.card:hover,
+.gallery:hover,
+.achievements:hover,
+.featured-card:hover,
+.timeline:hover,
+.categories:hover,
+.statistics:hover,
+.downloads:hover,
+.verification-card:hover,
+.tips:hover{
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+/* ==========================================
+FADE ANIMATION
+========================================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.summary{animation:fadeUp .4s ease;}
+
+.search-box{animation:fadeUp .5s ease;}
+
+.gallery{animation:fadeUp .6s ease;}
+
+.achievements{animation:fadeUp .7s ease;}
+
+.featured{animation:fadeUp .8s ease;}
+
+.timeline{animation:fadeUp .9s ease;}
+
+.categories{animation:fadeUp 1s ease;}
+
+.statistics{animation:fadeUp 1.1s ease;}
+
+.downloads{animation:fadeUp 1.2s ease;}
+
+.verification{animation:fadeUp 1.3s ease;}
+
+.tips{animation:fadeUp 1.4s ease;}
+
+footer{animation:fadeUp 1.5s ease;}
+
+/* ==========================================
+CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4338CA;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+.summary{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.certificate-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.achievement-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.category-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.stats-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:992px){
+
+.sidebar{
+
+width:90px;
+
+padding:20px 10px;
+
+}
+
+.logo h2{
+
+display:none;
+
+}
+
+.sidebar li{
+
+justify-content:center;
+
+font-size:0;
+
+}
+
+.sidebar li i{
+
+font-size:20px;
+
+margin:0;
+
+}
+
+main{
+
+margin-left:90px;
+
+padding:25px;
+
+}
+
+.featured-card{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.verification-card{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+main{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.summary{
+
+grid-template-columns:1fr;
+
+}
+
+.certificate-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.achievement-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.category-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.download-item{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:18px;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+}
+
+.search-box{
+
+flex-direction:column;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.topbar h1{
+
+font-size:28px;
+
+}
+
+.profile{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.card h2{
+
+font-size:30px;
+
+}
+
+.featured-card .left{
+
+width:140px;
+
+height:140px;
+
+}
+
+.featured-card .left i{
+
+font-size:70px;
+
+}
+
+.featured-card h2{
+
+font-size:24px;
+
+}
+
+}
+
+/* ==========================================
+DARK MODE
+========================================== */
+
+body.dark{
+
+--bg:#0F172A;
+
+--card:#1E293B;
+
+--text:#F8FAFC;
+
+--text-light:#CBD5E1;
+
+background:#0F172A;
+
+color:white;
+
+}
+
+body.dark .card,
+body.dark .gallery,
+body.dark .achievements,
+body.dark .timeline,
+body.dark .categories,
+body.dark .statistics,
+body.dark .downloads,
+body.dark .tips,
+body.dark footer,
+body.dark .profile,
+body.dark .search-box input{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+body.dark .certificate-card,
+body.dark .achievement-card,
+body.dark .timeline-item,
+body.dark .category-card,
+body.dark .stat-card,
+body.dark .download-item,
+body.dark .tips li{
+
+background:#273449;
+
+color:white;
+
+}
+
+body.dark p,
+body.dark span,
+body.dark li{
+
+color:#CBD5E1;
+
+}

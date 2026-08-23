@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Documents | CampusOne AI</title>
+
+<link rel="stylesheet" href="css/documents.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ===========================
+SIDEBAR
+=========================== -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>CampusOne <span>AI</span></h2>
+
+</div>
+
+<ul>
+
+<li onclick="location.href='dashboard.html'">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</li>
+
+<li onclick="location.href='profile.html'">
+<i class="fa-solid fa-user"></i>
+Student Profile
+</li>
+
+<li onclick="location.href='attendance.html'">
+<i class="fa-solid fa-calendar-check"></i>
+Attendance
+</li>
+
+<li onclick="location.href='fees.html'">
+<i class="fa-solid fa-wallet"></i>
+Fees
+</li>
+
+<li onclick="location.href='performance.html'">
+<i class="fa-solid fa-chart-line"></i>
+Performance
+</li>
+
+<li onclick="location.href='certificates.html'">
+<i class="fa-solid fa-award"></i>
+Certificates
+</li>
+
+<li class="active">
+<i class="fa-solid fa-folder-open"></i>
+Documents
+</li>
+
+<li onclick="location.href='ai.html'">
+<i class="fa-solid fa-robot"></i>
+Campus AI
+</li>
+
+<li onclick="location.href='settings.html'">
+<i class="fa-solid fa-gear"></i>
+Settings
+</li>
+
+<li>
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ===========================
+MAIN
+=========================== -->
+
+<main>
+
+<header class="topbar">
+
+<h1>Document Management</h1>
+
+<div class="profile">
+
+<img src="https://i.pravatar.cc/150?img=12">
+
+<div>
+
+<h3>Tanav</h3>
+
+<p>CSE AI & ML</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ===========================
+SUMMARY
+=========================== -->
+
+<section class="summary">
+
+<div class="card">
+
+<i class="fa-solid fa-folder"></i>
+
+<h2>18</h2>
+
+<p>Total Documents</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h2>2.8 GB</h2>
+
+<p>Cloud Storage Used</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-file-circle-check"></i>
+
+<h2>15</h2>
+
+<p>Verified Files</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-download"></i>
+
+<h2>62</h2>
+
+<p>Total Downloads</p>
+
+</div>
+
+</section>
+
+<!-- ===========================
+SEARCH BAR
+=========================== -->
+
+<section class="search-box">
+
+<input
+type="text"
+placeholder="Search documents...">
+
+<button>
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</section>
+
+<!-- ===========================
+DOCUMENT CATEGORIES
+=========================== -->
+
+<section class="categories">
+
+<h2>Document Categories</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+
+<i class="fa-solid fa-id-card"></i>
+
+<h3>Identity</h3>
+
+<p>4 Files</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-file-lines"></i>
+
+<h3>Academic</h3>
+
+<p>7 Files</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Certificates</h3>
+
+<p>5 Files</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-file-signature"></i>
+
+<h3>Resume</h3>
+
+<p>2 Files</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+UPLOADED DOCUMENTS
+=========================== -->
+
+<section class="documents">
+
+<h2>Uploaded Documents</h2>
+
+<div class="document-grid">
+
+<div class="document-card">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Aadhaar Card</h3>
+
+<p>PDF • 1.2 MB</p>
+
+<div class="buttons">
+
+<button>Preview</button>
+
+<button>Download</button>
+
+<button>Delete</button>
+
+</div>
+
+</div>
+
+<div class="document-card">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Resume</h3>
+
+<p>PDF • 850 KB</p>
+
+<div class="buttons">
+
+<button>Preview</button>
+
+<button>Download</button>
+
+<button>Delete</button>
+
+</div>
+
+</div>
+
+<div class="document-card">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Semester 2 Marksheet</h3>
+
+<p>PDF • 2.4 MB</p>
+
+<div class="buttons">
+
+<button>Preview</button>
+
+<button>Download</button>
+
+<button>Delete</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Part 2 Starts Here -->
+ <!-- ===========================
+UPLOAD DOCUMENT
+=========================== -->
+
+<section class="upload-section">
+
+<h2>Upload New Document</h2>
+
+<div class="upload-card">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<h3>Drag & Drop Files Here</h3>
+
+<p>or click the button below to browse your computer.</p>
+
+<input type="file" id="fileUpload" hidden>
+
+<button onclick="document.getElementById('fileUpload').click()">
+
+Choose File
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ===========================
+CLOUD STORAGE
+=========================== -->
+
+<section class="storage">
+
+<h2>Cloud Storage</h2>
+
+<div class="storage-card">
+
+<div class="storage-info">
+
+<h3>Storage Usage</h3>
+
+<p>2.8 GB of 5 GB Used</p>
+
+</div>
+
+<div class="progress">
+
+<div class="fill storage-fill"></div>
+
+</div>
+
+<span>56% Used</span>
+
+</div>
+
+</section>
+
+<!-- ===========================
+RECENT FILES
+=========================== -->
+
+<section class="recent-files">
+
+<h2>Recent Files</h2>
+
+<div class="recent-grid">
+
+<div class="recent-card">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+<h3>Internship Offer Letter</h3>
+
+<p>Uploaded: 28 July 2026</p>
+
+<button>Open</button>
+
+</div>
+
+<div class="recent-card">
+
+<i class="fa-solid fa-file-word"></i>
+
+<h3>Resume Final</h3>
+
+<p>Uploaded: 22 July 2026</p>
+
+<button>Open</button>
+
+</div>
+
+<div class="recent-card">
+
+<i class="fa-solid fa-file-image"></i>
+
+<h3>Passport Photo</h3>
+
+<p>Uploaded: 18 July 2026</p>
+
+<button>Open</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+STORAGE ANALYTICS
+=========================== -->
+
+<section class="analytics">
+
+<h2>Storage Analytics</h2>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+
+<h1>5 GB</h1>
+
+<p>Total Storage</p>
+
+</div>
+
+<div class="analytics-card">
+
+<h1>2.8 GB</h1>
+
+<p>Used Space</p>
+
+</div>
+
+<div class="analytics-card">
+
+<h1>2.2 GB</h1>
+
+<p>Available Space</p>
+
+</div>
+
+<div class="analytics-card">
+
+<h1>18</h1>
+
+<p>Total Files</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+IMPORTANT DOCUMENTS
+=========================== -->
+
+<section class="important-docs">
+
+<h2>Important Documents</h2>
+
+<div class="important-grid">
+
+<div class="important-card">
+
+<i class="fa-solid fa-id-card"></i>
+
+<h3>Aadhaar Card</h3>
+
+<p>Verified Identity Document</p>
+
+<span>Verified</span>
+
+</div>
+
+<div class="important-card">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h3>Latest Marksheet</h3>
+
+<p>Semester 2 Result</p>
+
+<span>Verified</span>
+
+</div>
+
+<div class="important-card">
+
+<i class="fa-solid fa-file-signature"></i>
+
+<h3>Resume</h3>
+
+<p>Latest Placement Resume</p>
+
+<span>Updated</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Part 3 Starts Here -->
+ <!-- ===========================
+DOCUMENT ACTIVITY
+=========================== -->
+
+<section class="activity">
+
+<h2>Recent Activity</h2>
+
+<div class="activity-list">
+
+<div class="activity-item">
+
+<i class="fa-solid fa-upload"></i>
+
+<div>
+
+<h3>Resume Uploaded</h3>
+
+<p>30 July 2026 • 10:45 AM</p>
+
+</div>
+
+</div>
+
+<div class="activity-item">
+
+<i class="fa-solid fa-download"></i>
+
+<div>
+
+<h3>Semester 2 Marksheet Downloaded</h3>
+
+<p>29 July 2026 • 04:20 PM</p>
+
+</div>
+
+</div>
+
+<div class="activity-item">
+
+<i class="fa-solid fa-eye"></i>
+
+<div>
+
+<h3>Aadhaar Card Previewed</h3>
+
+<p>28 July 2026 • 11:15 AM</p>
+
+</div>
+
+</div>
+
+<div class="activity-item">
+
+<i class="fa-solid fa-trash"></i>
+
+<div>
+
+<h3>Old Resume Deleted</h3>
+
+<p>26 July 2026 • 08:30 PM</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+SECURITY STATUS
+=========================== -->
+
+<section class="security">
+
+<h2>Document Security</h2>
+
+<div class="security-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<div>
+
+<h3>Your Documents are Secure</h3>
+
+<p>
+
+All uploaded files are encrypted and stored securely.
+Verified documents are protected against unauthorized access.
+
+</p>
+
+</div>
+
+<button>
+
+Run Security Check
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ===========================
+DOCUMENT TIPS
+=========================== -->
+
+<section class="tips">
+
+<h2>Document Tips</h2>
+
+<ul>
+
+<li>📄 Upload only clear and readable PDF files.</li>
+
+<li>☁ Keep your important documents backed up regularly.</li>
+
+<li>🔒 Never upload confidential documents publicly.</li>
+
+<li>📁 Organize documents into categories for easy access.</li>
+
+<li>✅ Keep your resume updated before placement season.</li>
+
+</ul>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 CampusOne AI • Document Management System
+
+</p>
+
+</footer>
+
+</main>
+
+</div>
+
+<script src="js/documents.js"></script>
+
+</body>
+
+</html>

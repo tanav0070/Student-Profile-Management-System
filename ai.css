@@ -1,0 +1,1415 @@
+/* ==========================================
+   CampusOne AI
+   AI Assistant Page
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+
+    --primary:#4F46E5;
+    --secondary:#06B6D4;
+
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+
+    --bg:#F4F7FB;
+    --card:#FFFFFF;
+
+    --text:#1F2937;
+    --text-light:#6B7280;
+
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+
+}
+
+.container{
+
+    display:flex;
+    min-height:100vh;
+
+}
+
+/* ======================================
+SIDEBAR
+====================================== */
+
+.sidebar{
+
+    width:280px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+
+    background:linear-gradient(180deg,#4F46E5,#312E81);
+
+    color:white;
+
+    padding:30px 20px;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:45px;
+
+}
+
+.logo i{
+
+    font-size:38px;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+}
+
+.logo span{
+
+    color:#38BDF8;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar li{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar li:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.sidebar li.active{
+
+    background:white;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+}
+
+/* ======================================
+MAIN
+====================================== */
+
+main{
+
+    flex:1;
+    margin-left:280px;
+    padding:40px;
+
+}
+
+/* ======================================
+TOPBAR
+====================================== */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.topbar h1{
+
+    font-size:40px;
+
+}
+
+.profile{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.profile img{
+
+    width:60px;
+    height:60px;
+    border-radius:50%;
+
+}
+
+.profile p{
+
+    color:var(--text-light);
+
+}
+
+/* ======================================
+SUMMARY
+====================================== */
+
+.summary{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card i{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.card h2{
+
+    font-size:36px;
+
+    color:var(--primary);
+
+    margin-bottom:10px;
+
+}
+
+.card p{
+
+    color:var(--text-light);
+
+}
+
+/* ======================================
+AI CHAT
+====================================== */
+
+.chat-box{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.chat-box h2{
+
+    margin-bottom:25px;
+
+}
+
+.messages{
+
+    height:350px;
+
+    overflow-y:auto;
+
+    background:#F8FAFC;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+
+}
+
+.bot{
+
+    background:#E0E7FF;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+    max-width:75%;
+
+}
+
+.user{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+    margin-left:auto;
+
+    max-width:75%;
+
+}
+
+.input-box{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.input-box input{
+
+    flex:1;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:#F8FAFC;
+
+}
+
+.input-box button{
+
+    border:none;
+
+    width:60px;
+
+    border-radius:15px;
+
+    background:var(--primary);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.input-box button:hover{
+
+    background:#4338CA;
+
+}
+/* ==========================================
+STUDY PLANNER
+========================================== */
+
+.study-planner{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.study-planner h2{
+
+    margin-bottom:30px;
+
+}
+
+.planner-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.planner-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.planner-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.planner-card i{
+
+    font-size:50px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.planner-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.planner-card p{
+
+    color:var(--text-light);
+
+    margin-bottom:18px;
+
+}
+
+.planner-card span{
+
+    display:inline-block;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+}
+
+/* ==========================================
+DSA ROADMAP
+========================================== */
+
+.roadmap{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.roadmap h2{
+
+    margin-bottom:30px;
+
+}
+
+.roadmap-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.roadmap-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.roadmap-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.roadmap-card.completed{
+
+    background:#DCFCE7;
+
+}
+
+.roadmap-card.current{
+
+    background:#DBEAFE;
+
+}
+
+.roadmap-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.roadmap-card p{
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+RESUME REVIEW
+========================================== */
+
+.resume-review{
+
+    margin-bottom:35px;
+
+}
+
+.resume-review h2{
+
+    margin-bottom:25px;
+
+}
+
+.resume-card{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+    background:linear-gradient(135deg,#4F46E5,#06B6D4);
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.resume-card i{
+
+    font-size:70px;
+
+}
+
+.resume-card div{
+
+    flex:1;
+
+}
+
+.resume-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.resume-card h1{
+
+    font-size:52px;
+
+    margin-bottom:15px;
+
+}
+
+.resume-card p{
+
+    line-height:1.8;
+
+}
+
+.resume-card button{
+
+    border:none;
+
+    background:white;
+
+    color:var(--primary);
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.resume-card button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ==========================================
+PLACEMENT ASSISTANT
+========================================== */
+
+.placement-assistant{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.placement-assistant h2{
+
+    margin-bottom:30px;
+
+}
+
+.assistant-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.assistant-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.assistant-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.assistant-card i{
+
+    font-size:45px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.assistant-card h3{
+
+    margin-bottom:10px;
+
+}
+
+.assistant-card p{
+
+    color:var(--text-light);
+
+}
+
+/* ==========================================
+DAILY GOALS
+========================================== */
+
+.daily-goals{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.daily-goals h2{
+
+    margin-bottom:25px;
+
+}
+
+.daily-goals ul{
+
+    list-style:none;
+
+}
+
+.daily-goals li{
+
+    background:#F8FAFC;
+
+    padding:18px;
+
+    margin-bottom:15px;
+
+    border-radius:15px;
+
+    transition:.3s;
+
+}
+
+.daily-goals li:last-child{
+
+    margin-bottom:0;
+
+}
+
+.daily-goals li:hover{
+
+    background:#EEF2FF;
+
+    transform:translateX(8px);
+
+}
+/* ==========================================
+WEEKLY PROGRESS
+========================================== */
+
+.weekly-progress{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.weekly-progress h2{
+
+    margin-bottom:30px;
+
+}
+
+.progress-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.progress-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    transition:.35s;
+
+}
+
+.progress-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.progress-card h3{
+
+    margin-bottom:15px;
+
+}
+
+.progress-card p{
+
+    margin-top:12px;
+
+    color:var(--text-light);
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:14px;
+
+    background:#E5E7EB;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.fill{
+
+    height:100%;
+
+    border-radius:30px;
+
+}
+
+.dsa{
+
+    width:90%;
+
+    background:#4F46E5;
+
+}
+
+.study{
+
+    width:80%;
+
+    background:#22C55E;
+
+}
+
+.project{
+
+    width:75%;
+
+    background:#F59E0B;
+
+}
+
+/* ==========================================
+AI RECOMMENDATIONS
+========================================== */
+
+.recommendations{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+}
+
+.recommendations h2{
+
+    margin-bottom:30px;
+
+}
+
+.recommendation-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.recommendation-card{
+
+    background:#F8FAFC;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.35s;
+
+}
+
+.recommendation-card:hover{
+
+    background:#EEF2FF;
+
+    transform:translateY(-8px);
+
+}
+
+.recommendation-card i{
+
+    font-size:50px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.recommendation-card h3{
+
+    margin-bottom:12px;
+
+}
+
+.recommendation-card p{
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+PLACEMENT TRACKER
+========================================== */
+
+.placements{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:35px;
+
+    overflow:auto;
+
+}
+
+.placements h2{
+
+    margin-bottom:30px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:16px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:16px;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+tr:hover{
+
+    background:#F8FAFC;
+
+}
+
+/* ==========================================
+FOOTER
+========================================== */
+
+footer{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    color:var(--text-light);
+
+    box-shadow:var(--shadow);
+
+}
+/* ==========================================
+HOVER EFFECTS
+========================================== */
+
+.card,
+.chat-box,
+.study-planner,
+.roadmap,
+.resume-card,
+.placement-assistant,
+.daily-goals,
+.weekly-progress,
+.recommendations,
+.placements{
+
+    transition:all .35s ease;
+
+}
+
+.card:hover,
+.chat-box:hover,
+.study-planner:hover,
+.roadmap:hover,
+.resume-card:hover,
+.placement-assistant:hover,
+.daily-goals:hover,
+.weekly-progress:hover,
+.recommendations:hover,
+.placements:hover{
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+/* ==========================================
+FADE ANIMATION
+========================================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.summary{animation:fadeUp .4s ease;}
+.chat-box{animation:fadeUp .5s ease;}
+.study-planner{animation:fadeUp .6s ease;}
+.roadmap{animation:fadeUp .7s ease;}
+.resume-review{animation:fadeUp .8s ease;}
+.placement-assistant{animation:fadeUp .9s ease;}
+.daily-goals{animation:fadeUp 1s ease;}
+.weekly-progress{animation:fadeUp 1.1s ease;}
+.recommendations{animation:fadeUp 1.2s ease;}
+.placements{animation:fadeUp 1.3s ease;}
+footer{animation:fadeUp 1.4s ease;}
+
+/* ==========================================
+CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4338CA;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+.summary{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.planner-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.roadmap-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.assistant-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.progress-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.recommendation-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:992px){
+
+.sidebar{
+
+width:90px;
+
+padding:20px 10px;
+
+}
+
+.logo h2{
+
+display:none;
+
+}
+
+.sidebar li{
+
+justify-content:center;
+
+font-size:0;
+
+}
+
+.sidebar li i{
+
+font-size:20px;
+
+margin:0;
+
+}
+
+main{
+
+margin-left:90px;
+
+padding:25px;
+
+}
+
+.resume-card{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+main{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.summary{
+
+grid-template-columns:1fr;
+
+}
+
+.planner-grid,
+.roadmap-grid,
+.assistant-grid,
+.progress-grid,
+.recommendation-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.input-box{
+
+flex-direction:column;
+
+}
+
+.input-box button{
+
+width:100%;
+
+height:55px;
+
+}
+
+table{
+
+font-size:14px;
+
+}
+
+th,
+td{
+
+padding:12px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.topbar h1{
+
+font-size:28px;
+
+}
+
+.profile{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.card h2{
+
+font-size:30px;
+
+}
+
+.resume-card h1{
+
+font-size:40px;
+
+}
+
+.resume-card i{
+
+font-size:55px;
+
+}
+
+}
+
+/* ==========================================
+DARK MODE
+========================================== */
+
+body.dark{
+
+--bg:#0F172A;
+
+--card:#1E293B;
+
+--text:#F8FAFC;
+
+--text-light:#CBD5E1;
+
+background:#0F172A;
+
+color:white;
+
+}
+
+body.dark .card,
+body.dark .chat-box,
+body.dark .study-planner,
+body.dark .roadmap,
+body.dark .placement-assistant,
+body.dark .daily-goals,
+body.dark .weekly-progress,
+body.dark .recommendations,
+body.dark .placements,
+body.dark footer,
+body.dark .profile{
+
+background:#1E293B;
+
+color:white;
+
+}
+
+body.dark .planner-card,
+body.dark .roadmap-card,
+body.dark .assistant-card,
+body.dark .progress-card,
+body.dark .recommendation-card,
+body.dark .messages,
+body.dark .input-box input,
+body.dark tr:hover,
+body.dark .daily-goals li{
+
+background:#273449;
+
+color:white;
+
+}
+
+body.dark td{
+
+border-color:#334155;
+
+}
+
+body.dark p,
+body.dark span,
+body.dark li{
+
+color:#CBD5E1;
+
+}
