@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+backend/forstud.sqlite3
+backend/forstud.sqlite3-shm
+backend/forstud.sqlite3-wal
+backend/__pycache__/
+__pycache__/
